@@ -1,0 +1,13 @@
+@"
+bin/
+obj/
+.vs/
+.dotnet/
+.dotnet-home/
+.nuget/
+*.user
+*.suo
+*.log
+.env
+appsettings.Development.json
+"@ | Set-Content .gitignore

@@ -1,0 +1,2 @@
+@model CrmRecord
+<h1>Record details</h1><div class="panel mt-3"><dl class="row">@foreach(var p in Model.GetType().GetProperties()){<dt class="col-sm-4">@p.Name</dt><dd class="col-sm-8">@p.GetValue(Model)</dd>}</dl><a asp-action="Index" asp-route-module="@ViewBag.Module" class="btn btn-outline-secondary">Back</a></div>

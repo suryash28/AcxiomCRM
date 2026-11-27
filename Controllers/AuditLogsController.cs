@@ -1,0 +1,3 @@
+using AcxiomCRM.Data;using Microsoft.AspNetCore.Mvc;using Microsoft.AspNetCore.Authorization;using Microsoft.EntityFrameworkCore;
+namespace AcxiomCRM.Controllers;
+[Authorize(Roles="Admin")]public class AuditLogsController(ApplicationDbContext db):Controller{public async Task<IActionResult> Index(string? user,string? module,string? actionName,DateTime? from,DateTime? to){var q=db.AuditLogs.AsNoTracking().AsQueryable();if(user!=null)q=q.Where(x=>x.UserId==user);if(module!=null)q=q.Where(x=>x.EntityName==module);if(actionName!=null)q=q.Where(x=>x.Action==actionName);if(from.HasValue)q=q.Where(x=>x.CreatedDate>=from.Value);if(to.HasValue)q=q.Where(x=>x.CreatedDate<to.Value.AddDays(1));return View(await q.OrderByDescending(x=>x.CreatedDate).Take(500).ToListAsync());}}
